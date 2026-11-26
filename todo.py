@@ -11,8 +11,12 @@ while True:
 
     if choice == "1":
         task = input("Enter task: ")
-        tasks.append(task)
-        print("Task added successfully.")
+
+        if task.strip() == "":
+            print("Task cannot be empty.")
+        else:
+            tasks.append(task)
+            print("Task added successfully.")
 
     elif choice == "2":
         if len(tasks) == 0:
@@ -26,12 +30,17 @@ while True:
         if len(tasks) == 0:
             print("No tasks to remove.")
         else:
+            print("\nYour Tasks:")
             for i, task in enumerate(tasks, 1):
                 print(i, ".", task)
 
             number = int(input("Enter task number to remove: "))
-            tasks.pop(number - 1)
-            print("Task removed successfully.")
+
+            if number >= 1 and number <= len(tasks):
+                tasks.pop(number - 1)
+                print("Task removed successfully.")
+            else:
+                print("Invalid task number.")
 
     elif choice == "4":
         print("Thank you!")
